@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stops a commit that contains something that looks like a secret.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "Commit stopped: this repo checks for secrets with Gitleaks. Install it (brew install gitleaks), then try again." >&2
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner --verbose

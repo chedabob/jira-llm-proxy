@@ -1,0 +1,25 @@
+{
+  "name": "jira-agent-proxy",
+  "version": "0.1.0",
+  "description": "A localhost MCP server that lets an agent work tickets in one Jira Space",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "start": "node --disable-sigusr1 src/cli.ts",
+    "test": "node --test 'test/**/*.test.ts'",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:mutations": "node scripts/mutations.ts",
+    "demo": "node scripts/demo.ts"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^24.19.5",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2"
+  }
+}
